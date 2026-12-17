@@ -217,10 +217,44 @@ private const val HELP = """Comandos disponíveis:
 
 private fun loadNotes(p:android.content.SharedPreferences):List<Note> = try { parseNotes(JSONArray(p.getString("notes","[]"))) } catch(_:Exception){emptyList()}
 private fun saveNotes(p:android.content.SharedPreferences,l:List<Note>){val a=JSONArray();l.forEach{a.put(JSONObject().put("id",it.id).put("title",it.title).put("body",it.body).put("pinned",it.pinned).put("favorite",it.favorite).put("folder",it.folder))};p.edit().putString("notes",a.toString()).apply()}
-private fun parseNotes(a: JSONArray): List<Note> = (0 until a.length()).map { val o = a.getJSONObject(it); Note(o.optInt("id"), o.optString("title"), o.optString("body"), o.optBoolean("pinned"), o.optBoolean("favorite"), o.optString("folder", "Geral")) }
+private fun parseNotes(a: JSONArray): List<Note> {
+    val result = mutableListOf<Note>()
+
+    for (i in 0 until a.length()) {
+        val o = a.getJSONObject(i)
+
+        val note = Note(
+            id = o.optInt("id"),
+            title = o.optString("title"),
+            body = o.optString("body"),
+            pinned = o.optBoolean("pinned"),
+            favorite = o.optBoolean("favorite"),
+            folder = o.optString("folder", "Geral")
+        )
+
+        result.add(note)
+    }
+
+    return result
+}
 private fun loadReminders(p:android.content.SharedPreferences):List<Reminder> = try{parseReminders(JSONArray(p.getString("reminders","[]")))}catch(_:Exception){emptyList()}
-private fun saveReminders(p:android.content.SharedPreferences,l:List<Reminder>){val a=JSONArray();l.forEach{a.put(JSONObject().put("id",it.id).put("title",it.title).put("when",it.when))};p.edit().putString("reminders",a.toString()).apply()}
-private fun parseReminders(a: JSONArray): List<Reminder> = (0 until a.length()).map { val o = a.getJSONObject(it); Reminder(o.optInt("id"), o.optString("title"), o.optString("when")) }
+private fun saveReminders(p:android.content.SharedPreferences,l:List<Reminder>){val a=JSONArray();l.forEach{a.put(JSONObject().put("id",it.id).put("title",it.title).put("when",it.when))};p.edit().putString("reminders",a.toString()).apply()}private fun parseReminders(a: JSONArray): List<Reminder> {
+    val result = mutableListOf<Reminder>()
+
+    for (i in 0 until a.length()) {
+        val o = a.getJSONObject(i)
+
+        val reminder = Reminder(
+            id = o.optInt("id"),
+            title = o.optString("title"),
+            when = o.optString("when")
+        )
+
+        result.add(reminder)
+    }
+
+    return result
+}
 private fun loadHistory(p:android.content.SharedPreferences)=try{val a=JSONArray(p.getString("history","[]"));(0 until a.length()).map{a.getString(it)}}catch(_:Exception){emptyList()}
 private fun saveHistory(p:android.content.SharedPreferences,l:List<String>){val a=JSONArray();l.forEach{a.put(it)};p.edit().putString("history",a.toString()).apply()}
 private fun backupJson(n:List<Note>,r:List<Reminder>,h:List<String>):String {
