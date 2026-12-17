@@ -34,7 +34,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extrair projeto
-        run: unzip -q 9ByFakBot-GitHub-pronto.zip -d projeto
+        run: unzip -q 8ByFakBot-GitHub-pronto.zip -d projeto
 
       - name: Compilar APK
         run: gradle --no-daemon -p projeto assembleDebug
